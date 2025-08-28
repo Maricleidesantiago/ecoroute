@@ -1,0 +1,79 @@
+/* Container principal */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: #e6f7f1;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+/* Lado esquerdo: logo */
+.left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  width: 80%; /* aumentada */
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Lado direito: nome, slogan e botões */
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem; /* aumenta espaço entre elementos */
+}
+
+/* Nome do app */
+.title {
+  font-size: 4rem; /* maior */
+  color: #264653;
+  margin: 0;
+}
+
+/* Slogan */
+.slogan {
+  font-size: 2rem; /* maior */
+  color: #2a9d8f;
+  margin-top: 4rem; /* espaço extra abaixo do nome */
+  margin-bottom: 4rem;/* espaço extra acima dos botões */
+  max-width: 450px;
+}
+
+/* Botões */
+.buttons {
+  display: flex;
+  gap: 1.5rem; /* mais espaço entre os botões */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .right {
+    align-items: center;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .slogan {
+    font-size: 1.5rem;
+  }
+}
