@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import styles from "../styles/InicioPage.module.css";
+import styles from "./InicioPage.module.css";
 import Button from "../components/atoms/PrimaryButton";
 
 // Imagens
@@ -19,7 +19,7 @@ function InicioPage() {
       </div>
 
       {/* Nome do App, slogan e botões */}
-      <div className="{styles.right}">
+      <div className={styles.right}>
         <h1 className={styles.title}>ECOROUTE</h1>
 
         {/* Slogan */}
