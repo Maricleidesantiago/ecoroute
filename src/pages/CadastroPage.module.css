@@ -3,23 +3,39 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
-  height: 100vh;
+  min-height: 100vh; /* garante que cobre 100% da tela */
   background-color: #e6f2e6;
+  padding: 2rem;
+  box-sizing: border-box; /* impede overflow com padding */
 }
 
 .cadastro-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: 300px;
+  width: 100%;
+  max-width: 350px;
+  background: #ffffff; /* fundo branco no form */
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
+h1 {
+  margin-bottom: 1rem;
+  color: #264653;
+}
+
+/* Botão customizado sobrepõe o MUI */
 .btn-submit {
-  background-color: #4caf50;
-  color: white;
+  background-color: #2a9d8f !important; /* verde da tela inicial */
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 0.75rem !important;
+  font-weight: bold !important;
+  text-transform: none !important; /* remove caps lock automático */
 }
 
 .btn-submit:hover {
-  background-color: #388e3c;
+  background-color: #21867a !important;
 }
