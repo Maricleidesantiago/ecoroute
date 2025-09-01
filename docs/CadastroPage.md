@@ -11,7 +11,7 @@ GÊNERO: Obrigatório, usei select com as opções masculino e feminino.
 TELEFONE: Obrigatório, validação completa de formato e digitos verificadores,
 não permite todos os números iguais, deve ser unico (verifica no localStorage)
 a função (validateCPF)implementa a lógica oficial do CPF brasileiro, tive que assitir um vídeo para conseguir aplicar
-E-MAIL: só usei a verificação basica do HTML (type="email")
+E-MAIL: só usei a verificação basica do HTML (type="email") em um primeiro momento, depois precisei usar validação com regex mais forte também: Agora o email também deve ser único, não pode estar duplicado e verificando se esta no formato correto
 SENHA: Obrigatório, usei regex de senha forte de no minimo 6 caracteres, contendo letras maiúsculas, minúsculas, números e caracteres especiais. E comparação com o campo de confirmar senha, para ver se bate igual.
 
 Funcionalidades do FORM:

@@ -1,11 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm, Controller } from "react-hook-form"; // importando RHF
-import { Button, TextField, MenuItem, Select, InputLabel, FormControl, FormHelperText } from "@mui/material";
+import { Button, TextField, MenuItem, Select, InputLabel, FormControl,
+FormHelperText, IconButton, InputAdornment } from "@mui/material";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import styles from "./CadastroPage.module.css";
 
 function CadastroPage() {
   const navigate = useNavigate();
+  //Estados para exibir e ocultar senha
+
+  const [showSenha, setShowSenha] = useState(false);
+  const [showConfirmarSenha, setShowConfirmarSenha] = useState(false);
 
   // Iniciando o React Hook Form
   // register = registra os inputs para RHF
@@ -63,6 +69,18 @@ function CadastroPage() {
     return true;
   };
 
+  //validar função do Email
+  const validateEmail = (email) => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!regex.test(email)) return "Email inválido"; // se o email for inválido, retorna uma mensagem de erro
+
+    // Checa se o Email já está cadastrado no localStorage
+    const cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
+    if (cadastros.some((c) => c.email === email)) return "Email já cadastrado";
+
+    return true;
+  };
+
   // Função para lidar com o envio do formulário
   const onSubmit = (data) => {
     // Se não houver erros, salva usuário e volta para página inicial
@@ -85,6 +103,7 @@ function CadastroPage() {
           fullWidth
           label="Nome Completo"
           margin="normal"
+
           // register registra o input no RHF e define validações
           {...register("nome", {
             required: "O nome completo é obrigatório", // validação obrigatória
@@ -141,13 +160,15 @@ function CadastroPage() {
           helperText={errors.cpf?.message}
         />
 
-        {/* E-mail somente verificação basica com o type=email não fiz com regex por enquanto*/}
+        {/* a validação mais completa foi feita com o validate: validateEmail */}
         <TextField
           fullWidth
           label="E-mail"
           type="email"
           margin="normal"
-          {...register("email", { required: "E-mail obrigatório" })}
+          {...register("email", { required: "E-mail obrigatório",
+            validate: validateEmail
+           })}
           error={!!errors.email}
           helperText={errors.email?.message}
         />
@@ -156,7 +177,7 @@ function CadastroPage() {
         <TextField
           fullWidth
           label="Senha"
-          type="password"
+          type={showSenha ? "text" : "password"}
           margin="normal"
           {...register("senha", {
             required: "Senha obrigatória",
@@ -167,13 +188,22 @@ function CadastroPage() {
           })}
           error={!!errors.senha}
           helperText={errors.senha?.message}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton onClick={() => setShowSenha(!showSenha)}>
+                  {showSenha ? <Visibility /> : <VisibilityOff />}
+                </IconButton>
+              </InputAdornment>
+            ),
+          }}
         />
 
         {/* Confirmar Senha */}
         <TextField
           fullWidth
           label="Confirmar Senha"
-          type="password"
+          type={showConfirmarSenha ? "text" : "password"}
           margin="normal"
           {...register("confirmarSenha", {
             required: "Confirme a senha",
@@ -182,6 +212,15 @@ function CadastroPage() {
           })}
           error={!!errors.confirmarSenha}
           helperText={errors.confirmarSenha?.message}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton onClick={() => setShowConfirmarSenha(!showConfirmarSenha)}>
+                  {showConfirmarSenha ? <Visibility /> : <VisibilityOff />}
+                </IconButton>
+              </InputAdornment>
+            ),
+          }}
         />
 
         <Button type="submit" variant="contained" className={styles["btn-submit"]}>
