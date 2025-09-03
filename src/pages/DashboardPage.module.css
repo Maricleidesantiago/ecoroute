@@ -1,0 +1,59 @@
+/* src/pages/DashboardPage.module.css */
+
+/* Container principal */
+.dashboardPage {
+  display: flex;
+}
+
+/* Área principal */
+.mainContent {
+  flex-grow: 1;
+  padding: 24px;
+  background-color: #e6f2e6; /* fundo da página */
+}
+
+/* Grid responsivo */
+.gridContainer {
+  margin-top: 16px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Card base */
+.card {
+  border-radius: 12px;
+  transition: transform 0.2s;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Forçar hover sem alterar cor */
+.card:hover {
+  transform: scale(1.03);
+}
+
+/* Conteúdo central do card */
+.cardContent {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Cores específicas por tipo de coleta com !important para garantir prioridade */
+.vidro { background-color: #2a9d8f !important; color: white !important; }      /* verde */
+.papel { background-color: #93d1e9 !important; color: white !important; }      /* azul escuro */
+.plastico { background-color: #f89177 !important; color: white !important; }   /* vermelho */
+.metal { background-color: #f7bd8e !important; color: white !important; }      /* amarelo */
+.pilhas { background-color: #f1e254 !important; color: white !important; }     /* laranja */
+
+/* Lista de empresas */
+.empresaBox {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #ffffff;
+}

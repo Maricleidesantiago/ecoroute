@@ -36,38 +36,51 @@ function CadastroPage() {
     },
   });
 
-  // função para validar se CPF ja existe no localStorage ou não, valida o formato e os digitos verificadores
-  const validateCPF = (cpf) => {
-    cpf = cpf.replace(/[^\d]+/g, ""); // remove caracteres não numéricos
-    if (cpf.length !== 11) return false;
-    if (/^(\d)\1+$/.test(cpf)) return false; // todos os dígitos iguais
-
-    //calculando a soma dos 9 primeiros digitos do Cpf
-    //cada numero é multiplicado pela sequência 10, 9, 8, 7, 6, 5, 4, 3, 2
-    //o resto divide por 11 e o resultado multiplicado pela sequência
-    //resultado deve ser igual ao primeiro dígito verificador
-    let sum = 0;
-    for (let i = 0; i < 9; i++) sum += parseInt(cpf.charAt(i)) * (10 - i);
-    let rest = (sum * 10) % 11;
-    if (rest === 10) rest = 0;
-    if (rest !== parseInt(cpf.charAt(9))) return false;
-
-    //Agora o cálculo é feito para o segundo dígito verificador.
-    //Pega os 10 primeiros dígitos (os 9 originais + o primeiro dígito verificador).
-    //Multiplica cada dígito por um peso que começa em 11 e decresce até 2.
-    //Fazemos (sum * 10) % 11 e verificamos se é igual ao segundo dígito verificador (cpf.charAt(10)).
-    sum = 0;
-    for (let i = 0; i < 10; i++) sum += parseInt(cpf.charAt(i)) * (11 - i);
-    rest = (sum * 10) % 11;
-    if (rest === 10) rest = 0;
-    if (rest !== parseInt(cpf.charAt(10))) return false;
-
-    // Checa se o CPF já está cadastrado
-    const cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
-    if (cadastros.some((c) => c.cpf === cpf)) return "CPF já cadastrado";
-
-    return true;
+  // função para validar se CPF ja existe no localStorage ou não,
+  //valida o formato e os digitos verificadores
+  const formatCPF = (value) =>{
+    return value
+    .replace(/\D/g, "")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
   };
+const validateCPF = (cpf) => {
+  // Mantém o CPF com pontos e traço, mas remove para validação
+  const cleanedCPF = cpf.replace(/[^\d]+/g, ""); // remove tudo que não é número
+
+  // Verifica se tem 11 dígitos
+  if (cleanedCPF.length !== 11) return "CPF inválido";
+
+  // Verifica se todos os dígitos são iguais
+  if (/^(\d)\1+$/.test(cleanedCPF)) return "CPF inválido";
+
+  // Calcula o primeiro dígito verificador
+  let sum = 0;
+  for (let i = 0; i < 9; i++) {
+    sum += parseInt(cleanedCPF.charAt(i)) * (10 - i);
+  }
+  let rest = (sum * 10) % 11;
+  if (rest === 10) rest = 0;
+  if (rest !== parseInt(cleanedCPF.charAt(9))) return "CPF inválido";
+
+  // Calcula o segundo dígito verificador
+  sum = 0;
+  for (let i = 0; i < 10; i++) {
+    sum += parseInt(cleanedCPF.charAt(i)) * (11 - i);
+  }
+  rest = (sum * 10) % 11;
+  if (rest === 10) rest = 0;
+  if (rest !== parseInt(cleanedCPF.charAt(10))) return "CPF inválido";
+
+  // Verifica duplicidade no localStorage
+  const cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
+  if (cadastros.some((c) => c.cpf.replace(/[^\d]+/g, "") === cleanedCPF)) {
+    return "CPF já cadastrado";
+  }
+
+  return true; // CPF válido e único
+};
 
   //validar função do Email
   const validateEmail = (email) => {
@@ -151,13 +164,22 @@ function CadastroPage() {
         />
 
         {/* CPF */}
-        <TextField
-          fullWidth
-          label="CPF"
-          margin="normal"
-          {...register("cpf", { required: "CPF obrigatório", validate: validateCPF })}
-          error={!!errors.cpf}
-          helperText={errors.cpf?.message}
+        <Controller
+          name="cpf"
+          control={control}
+          rules={{ required: "CPF obrigatório", validate: validateCPF }}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              fullWidth
+              label="CPF"
+              margin="normal"
+              onChange={(e) => field.onChange(formatCPF(e.target.value))}
+              error={!!errors.cpf}
+              helperText={errors.cpf?.message}
+              inputProps={{ maxLength: 14 }} //000.000.000-00
+            />
+          )}
         />
 
         {/* a validação mais completa foi feita com o validate: validateEmail */}
