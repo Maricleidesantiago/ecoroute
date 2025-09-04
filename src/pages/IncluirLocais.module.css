@@ -1,0 +1,78 @@
+/* IncluirLocais.module.css */
+
+.container {
+  background-color: #f9f9f9;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.container h5 {
+  color: #264653;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Aplica margem entre os campos do formulário */
+.MuiTextField-root {
+  margin-bottom: 1rem;
+}
+
+/* Agrupa campos de endereço em linha, mantendo espaçamento */
+.endereco-group {
+  display: flex;
+  gap: 1rem; /* espaço entre os campos */
+  flex-wrap: wrap; /* para telas pequenas quebrar linha */
+}
+
+/* Cada campo do endereço ocupa o tamanho proporcional */
+.endereco-group .MuiTextField-root {
+  flex: 1; /* ocupa o mesmo espaço horizontal */
+  min-width: 120px; /* largura mínima para não ficar pequeno */
+}
+
+.MuiFormGroup-root {
+  margin: 0.5rem 0 1rem 0;
+}
+
+/* Botão verde estilizado */
+.container :global(.MuiButton-contained) {
+  background-color: #2a9d8f !important;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.container :global(.MuiButton-contained:hover) {
+  background-color: #21867a !important;
+}
+
+/* Input TextField quando focado */
+.container :global(.MuiOutlinedInput-root.Mui-focused) {
+  border-color: #2a9d8f; /* borda verde */
+}
+
+/* Borda verde ao focar em TextField outlined */
+.container :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline),
+.container :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline),
+.container :global(.MuiOutlinedInput-root.Mui-focused:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: #2a9d8f !important;
+}
+
+/* Label também verde ao focar */
+.container :global(.MuiInputLabel-outlined.Mui-focused) {
+  color: #2a9d8f !important;
+}
+
+/* Checkbox customizado */
+.container :global(.MuiCheckbox-root.Mui-checked) {
+  color: #2a9d8f !important; /* cor do check marcado */
+}
+
+.container :global(.MuiCheckbox-root.Mui-checked:hover) {
+  background-color: rgba(42, 157, 143, 0.08); /* efeito hover leve */
+}

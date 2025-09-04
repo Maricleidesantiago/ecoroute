@@ -20,7 +20,7 @@ import { Home, Assignment, Settings, ExitToApp } from "@mui/icons-material";
 import { coletas } from "../data/coletas";
 import styles from "./DashboardPage.module.css";
 
-//import CadastroLocais from "./CadastroLocais";
+import IncluirLocais from "./IncluirLocais";
 
 function DashboardPage() {
   const drawerWidth = 240;
@@ -49,8 +49,8 @@ function DashboardPage() {
 
   // Função que renderiza conteúdo da tela de acordo com o menu
   const renderContent = () => {
-    if (selectedMenu === "cadastroLocais") {
-      return <CadastroLocais />;
+    if (selectedMenu === "locaisColeta") {
+      return <IncluirLocais />;
     }
 
     // Conteúdo padrão da dashboard
@@ -132,9 +132,9 @@ function DashboardPage() {
             </ListItem>
 
             {/* Item de menu para Cadastro de Locais */}
-            <ListItem button onClick={() => setSelectedMenu("cadastroLocais")}>
+            <ListItem button onClick={() => setSelectedMenu("locaisColeta")}>
               <ListItemIcon><Assignment /></ListItemIcon>
-              <ListItemText primary="Cadastro de locais" />
+              <ListItemText primary="Locais de Coleta" />
             </ListItem>
 
             {/* Outros itens que ainda podem ser adicionados */}
