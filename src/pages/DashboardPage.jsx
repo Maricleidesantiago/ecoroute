@@ -6,7 +6,7 @@ import {
   Drawer,
   List,
   ListItem,
-  ListItemIcon,
+ // ListItemIcon,
   ListItemText,
   Toolbar,
   AppBar,
@@ -16,11 +16,12 @@ import {
   CardContent,
   CardActionArea,
 } from "@mui/material";
-import { Home, Assignment, Settings, ExitToApp } from "@mui/icons-material";
+//import { Home, Assignment, Settings, ExitToApp } from "@mui/icons-material";
 import { coletas } from "../data/coletas";
 import styles from "./DashboardPage.module.css";
 
 import IncluirLocais from "./IncluirLocais";
+import ListaDeLocais from "./ListaDeLocais";
 
 function DashboardPage() {
   const drawerWidth = 240;
@@ -51,6 +52,10 @@ function DashboardPage() {
   const renderContent = () => {
     if (selectedMenu === "locaisColeta") {
       return <IncluirLocais />;
+    }
+    //conteúdo do Meus pontos de Coleta
+    if (selectedMenu === "meusPontos") {
+      return <ListaDeLocais />;
     }
 
     // Conteúdo padrão da dashboard
@@ -104,11 +109,14 @@ function DashboardPage() {
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
           backgroundColor: "#2a9d8f",
+          height: 56,
+          justifyContent: "center",
+          boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
         }}
       >
         <Toolbar>
           <Typography variant="h6" noWrap component="div">
-            Dashboard
+            EcoRoute
           </Typography>
         </Toolbar>
       </AppBar>
@@ -116,38 +124,59 @@ function DashboardPage() {
       {/* Sidebar */}
       <Drawer
         variant="permanent"
-        sx={{
+          sx={{
           width: drawerWidth,
           flexShrink: 0,
-          [`& .MuiDrawer-paper`]: { width: drawerWidth, boxSizing: "border-box" },
+          [`& .MuiDrawer-paper`]: { 
+            width: drawerWidth, 
+            boxSizing: "border-box",
+            borderRight: "none",
+            borderRadius: "0 12px 12px 0",
+            boxShadow: "2px 0 8px rgba(0, 0, 0, 0.1)",
+          },
+          display: { xs: "none", sm: "block" },//esconde em celulares
         }}
       >
-        <Toolbar />
-        <Box sx={{ overflow: "auto" }}>
-          <List>
-            {/* Item de menu para Dashboard */}
-            <ListItem button onClick={() => setSelectedMenu("inicio")}>
-              <ListItemIcon><Home /></ListItemIcon>
-              <ListItemText primary="Início" />
-            </ListItem>
 
-            {/* Item de menu para Cadastro de Locais */}
-            <ListItem button onClick={() => setSelectedMenu("locaisColeta")}>
-              <ListItemIcon><Assignment /></ListItemIcon>
-              <ListItemText primary="Locais de Coleta" />
-            </ListItem>
+      <Toolbar />
+      <Box sx={{ overflow: "auto" }}>
+      <List className={styles.menuList}>
+      {/* Item de menu para Dashboard */}
+      <ListItem 
+        button 
+        className={`${styles.menuItem} ${selectedMenu === "inicio" ? styles.active : ""}`} 
+        onClick={() => setSelectedMenu("Dashboard")}
+      >
+        <ListItemText primary="Dashboard" />
+      </ListItem>
 
-            {/* Outros itens que ainda podem ser adicionados */}
-            <ListItem button>
-              <ListItemIcon><Settings /></ListItemIcon>
-              <ListItemText primary="Configurações" />
-            </ListItem>
-            <ListItem button>
-              <ListItemIcon><ExitToApp /></ListItemIcon>
-              <ListItemText primary="Sair" />
-            </ListItem>
-          </List>
-        </Box>
+      {/* Cadastro de Locais */}
+      <ListItem 
+        button 
+        className={`${styles.menuItem} ${selectedMenu === "locaisColeta" ? styles.active : ""}`} 
+        onClick={() => setSelectedMenu("locaisColeta")}
+      >
+        <ListItemText primary="Cadastrar Locais" />
+      </ListItem>
+
+      {/* Meus pontos de coleta */}
+      <ListItem 
+        button 
+        className={`${styles.menuItem} ${selectedMenu === "meusPontos" ? styles.active : ""}`} 
+        onClick={() => setSelectedMenu("meusPontos")}
+      >
+        <ListItemText primary="Meus Pontos de Coleta" />
+      </ListItem>
+
+      {/* Sair */}
+      <ListItem 
+        button 
+        className={styles.menuItem}
+      >
+        <ListItemText primary="Sair" />
+        </ListItem>
+      </List>
+      </Box>
       </Drawer>
 
       {/* Conteúdo principal */}
