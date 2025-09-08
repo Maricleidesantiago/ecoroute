@@ -1,0 +1,98 @@
+/* Container principal */
+.listaContainer {
+  padding: 16px;
+  background-color: #e6f2e6; /* fundo suave */
+  border-radius: 12px;
+}
+
+/* Título centralizado */
+.titulo {
+  font-size: 40px !important;
+  color: #264653;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+/* Card de cada local */
+.localCard {
+  border-radius: 12px;
+  background-color: #f8f8e5;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* garante altura igual */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 320px;
+}
+
+.localCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Conteúdo do card */
+.localContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Informações do local */
+.localInfo {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Nome do local */
+.localNome {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #2a9d8f;
+}
+
+/* Endereço */
+.localEndereco {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* Materiais */
+.localMateriais {
+  font-size: 0.85rem;
+  margin-top: 6px;
+  color: #264653;
+  font-style: italic;
+}
+
+/* Botão de remover */
+.deleteButton {
+  color: #e76f51 !important;
+  transition: transform 0.2s ease;
+  align-self: flex-end; /* sempre no canto inferior direito */
+}
+
+.deleteButton:hover {
+  transform: scale(1.2);
+  background-color: rgba(231, 111, 81, 0.1) !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .listaContainer {
+    padding: 12px;
+  }
+
+  .localContent {
+    flex-direction: column;
+  }
+
+  .deleteButton {
+    align-self: flex-end;
+    margin-top: 8px;
+  }
+}

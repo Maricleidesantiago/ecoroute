@@ -57,3 +57,48 @@
   border-radius: 8px;
   background-color: #ffffff;
 }
+
+/* Menu lateral */
+.menuList {
+  padding: 0;
+}
+
+.menuItem {
+  padding: 12px 20px;
+  font-weight: 500;
+  color: #264653;
+  transition: background 0.2s ease, color 0.2s ease;
+  border-radius: 4px;
+  margin: 4px 8px;
+}
+
+.menuItem:hover {
+  background-color: rgba(42, 157, 143, 0.1);
+  color: #2a9d8f;
+}
+
+.active {
+  background-color: #2a9d8f !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .dashboardPage {
+    flex-direction: column;
+  }
+
+  .mainContent {
+    padding: 16px;
+  }
+
+  .menuItem {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+
+  .card {
+    min-height: 100px;
+  }
+}
