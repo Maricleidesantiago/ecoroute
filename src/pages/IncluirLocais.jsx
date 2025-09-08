@@ -1,3 +1,4 @@
+// src/pages/IncluirLocais.jsx
 import {
   Box,
   TextField,
@@ -9,7 +10,9 @@ import {
 } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import styles from "./IncluirLocais.module.css";
+import { useColeta } from "../contexts/useColeta";
 
 function IncluirLocais() {
   const {
@@ -35,8 +38,10 @@ function IncluirLocais() {
     },
   });
 
+  const { adicionarLocal } = useColeta();
   const materiaisOptions = ["Vidro", "Papel", "Plástico", "Metal", "Pilhas"];
   const materiaisSelecionados = watch("materiais");
+  const navigate = useNavigate();
 
   // Buscar CEP e preencher endereço
   const buscarCEP = async (cep) => {
@@ -70,27 +75,29 @@ function IncluirLocais() {
   const onSubmit = (data) => {
     const locais = JSON.parse(localStorage.getItem("locais")) || [];
 
-    //Normaliza nome e cep no formulario
     const nomeForm = data.nome.trim().toLowerCase();
     const cepForm = data.cep.replace(/\D/g, "");
 
-    // Verifica duplicidade por nome
     if (locais.some((loc) => loc.nome.trim().toLowerCase() === nomeForm)) {
       setError("nome", { type: "manual", message: "Ponto de coleta já cadastrado" });
       return;
     }
 
-    // Verifica duplicidade por CEP
     if (locais.some((loc) => loc.cep.replace(/\D/g, "") === cepForm)) {
       setError("cep", { type: "manual", message: "CEP já cadastrado" });
       return;
     }
-    //normaliza cep antes de salvar(remove pontos e tracos)
-    data.cep = cepForm;
 
-    locais.push(data);
-    localStorage.setItem("locais", JSON.stringify(locais));
+    data.cep = cepForm;
+    adicionarLocal(data);
+
     alert("Ponto de coleta adicionado com sucesso!");
+
+    // Limpa os campos
+    Object.keys(data).forEach((field) => setValue(field, Array.isArray(data[field]) ? [] : ""));
+
+    // Redireciona
+    navigate("/ecoroute/lista-locais");
   };
 
   return (
@@ -155,47 +162,48 @@ function IncluirLocais() {
         <TextField
           label="Logradouro"
           fullWidth
-          margin="normal"
           {...register("logradouro", { required: "Logradouro obrigatório" })}
           error={!!errors.logradouro}
           helperText={errors.logradouro?.message}
-        />
-        <TextField
-          label="Bairro"
-          fullWidth
-          variant="outlined"//comportamento do label
           margin="normal"
-          {...register("bairro", { required: "Bairro obrigatório" })}
-          error={!!errors.bairro}
-          helperText={errors.bairro?.message}
         />
-        <TextField
-          label="Cidade"
-          fullWidth
-          variant="outlined"
-          margin="normal"
-          {...register("cidade", { required: "Cidade obrigatória" })}
-          error={!!errors.cidade}
-          helperText={errors.cidade?.message}
-        />
-        <TextField
-          label="Estado"
-          fullWidth
-          variant="outlined"
-          margin="normal"
-          {...register("estado", { required: "Estado obrigatório" })}
-          error={!!errors.estado}
-          helperText={errors.estado?.message}
-        />
-        <TextField
-          label="Número"
-          fullWidth
-          variant="outlined"
-          margin="normal"
-          {...register("numero", { required: "Número obrigatório" })}
-          error={!!errors.numero}
-          helperText={errors.numero?.message}
-        />
+
+        {/* Grupo de endereço em linha */}
+        <Box className={styles.enderecoGroup}>
+          <TextField
+            label="Bairro"
+            fullWidth
+            {...register("bairro", { required: "Bairro obrigatório" })}
+            error={!!errors.bairro}
+            helperText={errors.bairro?.message}
+          />
+          <TextField
+            label="Cidade"
+            fullWidth
+            {...register("cidade", { required: "Cidade obrigatória" })}
+            error={!!errors.cidade}
+            helperText={errors.cidade?.message}
+          />
+          <TextField
+            label="Estado"
+            fullWidth
+            {...register("estado", { required: "Estado obrigatório" })}
+            error={!!errors.estado}
+            helperText={errors.estado?.message}
+          />
+          <TextField
+            label="Número"
+            fullWidth
+            {...register("numero", { required: "Número obrigatório" 
+            , pattern: {
+              value: /^[0-9]+$/,
+              message: "Digite apenas números"
+            }
+            })}
+            error={!!errors.numero}
+            helperText={errors.numero?.message}
+          />
+        </Box>
 
         <Button
           type="submit"

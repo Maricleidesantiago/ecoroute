@@ -29,7 +29,7 @@ export function ColetaProvider({ children }) {
   };
 
   return (
-    <ColetaContext.Provider value={{ locais, adicionarLocal, removerLocal }}>
+    <ColetaContext.Provider value={{ locais, setLocais, adicionarLocal, removerLocal }}>
       {children}
     </ColetaContext.Provider>
   );
