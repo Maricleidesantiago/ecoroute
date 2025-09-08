@@ -102,7 +102,7 @@ const validateCPF = (cpf) => {
     localStorage.setItem("cadastros", JSON.stringify(cadastros));
 
     alert("Cadastro realizado com sucesso!");
-    navigate("/");
+    navigate("/login");
   };
 
   return (

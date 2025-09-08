@@ -1,5 +1,3 @@
-/* src/pages/DashboardPage.module.css */
-
 /* Container principal */
 .dashboardPage {
   display: flex;
@@ -59,29 +57,33 @@
 }
 
 /* Menu lateral */
-.menuList {
-  padding: 0;
-}
-
 .menuItem {
-  padding: 12px 20px;
+  padding: 5px 10px;
   font-weight: 500;
   color: #264653;
-  transition: background 0.2s ease, color 0.2s ease;
-  border-radius: 4px;
-  margin: 4px 8px;
+  cursor: pointer;
+
+  /* borda suave e arredondada */
+  border: 1px solid rgba(0, 0, 0, 0.05); /* quase invisível */
+  border-radius: 6px;
+  margin: 9px 0;
+
+  /* fundo transparente, só muda no hover */
+  background-color: rgba(255, 255, 255, 0.0);
+  transition: all 0.3s ease;
 }
 
 .menuItem:hover {
-  background-color: rgba(42, 157, 143, 0.1);
-  color: #2a9d8f;
+  background-color: rgba(42, 157, 143, 0.08); /* hover suave */
+  color: #2a9d8f; /* palavra muda de cor */
 }
 
 .active {
-  background-color: #2a9d8f !important;
-  color: #fff !important;
+  background-color: rgba(42, 157, 143, 0.15); /* destaque leve */
+  color: #2a9d8f;
   font-weight: 600;
 }
+
 
 /* Responsividade */
 @media (max-width: 768px) {

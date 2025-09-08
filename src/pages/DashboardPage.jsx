@@ -1,12 +1,10 @@
-
-// Página principal do Dashboard com cards coloridos
 import React, { useState } from "react";
+import { useColeta } from "../contexts/useColeta"; // hook customizado
 import {
   Box,
   Drawer,
   List,
   ListItem,
- // ListItemIcon,
   ListItemText,
   Toolbar,
   AppBar,
@@ -16,94 +14,104 @@ import {
   CardContent,
   CardActionArea,
 } from "@mui/material";
-//import { Home, Assignment, Settings, ExitToApp } from "@mui/icons-material";
-import { coletas } from "../data/coletas";
+import { Outlet, useNavigate, useLocation } from "react-router-dom"; // IMPORTANTE
 import styles from "./DashboardPage.module.css";
 
-import IncluirLocais from "./IncluirLocais";
-import ListaDeLocais from "./ListaDeLocais";
+const materiaisOptions = ["Vidro", "Papel", "Plástico", "Metal", "Pilhas"];
 
 function DashboardPage() {
   const drawerWidth = 240;
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  // Estado para armazenar menu selecionado
-  const [selectedMenu, setSelectedMenu] = useState("inicio");
-
-  // Estado para armazenar card de coleta selecionado
   const [selectedColeta, setSelectedColeta] = useState(null);
+  const { locais } = useColeta(); // dados do contexto
 
-  // Normaliza o texto (remove acentos e converte para minúsculo)
   const normalize = (str) =>
     str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-  // Função para definir a cor do card com base no tipo de coleta
+  // Agrupa os locais por tipo de material
+  const coletasReais = materiaisOptions.map((tipo) => {
+    const locaisDoTipo = locais.filter((loc) =>
+      loc.materiais.some((mat) => normalize(mat) === normalize(tipo))
+    );
+
+    return {
+      tipo,
+      pontos: locaisDoTipo.length,
+      empresas: locaisDoTipo.map((loc) => ({
+        nome: loc.nome,
+        endereco: `${loc.logradouro}, ${loc.numero} - ${loc.bairro}, ${loc.cidade}/${loc.estado}`,
+      })),
+    };
+  });
+
   const getCardClass = (tipo) => {
     switch (normalize(tipo)) {
-      case "vidro": return styles.vidro;
-      case "papel": return styles.papel;
-      case "plastico": return styles.plastico;
-      case "metal": return styles.metal;
-      case "pilhas": return styles.pilhas;
-      default: return styles.card; // caso não reconheça, aplica estilo base
+      case "vidro":
+        return styles.vidro;
+      case "papel":
+        return styles.papel;
+      case "plastico":
+        return styles.plastico;
+      case "metal":
+        return styles.metal;
+      case "pilhas":
+        return styles.pilhas;
+      default:
+        return styles.card;
     }
   };
 
-  // Função que renderiza conteúdo da tela de acordo com o menu
-  const renderContent = () => {
-    if (selectedMenu === "locaisColeta") {
-      return <IncluirLocais />;
-    }
-    //conteúdo do Meus pontos de Coleta
-    if (selectedMenu === "meusPontos") {
-      return <ListaDeLocais />;
-    }
+  // Página inicial (quando está em /ecoroute)
+  const renderDashboardInicio = () => (
+    <>
+      <Typography variant="h5" gutterBottom>
+        Tipos de Coleta
+      </Typography>
 
-    // Conteúdo padrão da dashboard
-    return (
-      <>
-        <Typography variant="h5" gutterBottom>
-          Tipos de Coleta
-        </Typography>
+      <Grid container spacing={2} className={styles.gridContainer}>
+        {coletasReais.map((coleta) => (
+          <Grid item xs={12} sm={6} md={4} key={coleta.tipo}>
+            <Card
+              className={[styles.card, getCardClass(coleta.tipo)].join(" ")}
+            >
+              <CardActionArea onClick={() => setSelectedColeta(coleta)}>
+                <CardContent className={styles.cardContent}>
+                  <Typography variant="h6">{coleta.tipo}</Typography>
+                  <Typography>{coleta.pontos} pontos de coleta</Typography>
+                </CardContent>
+              </CardActionArea>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
 
-        {/* Grid de cards */}
-        <Grid container spacing={2} className={styles.gridContainer}>
-          {coletas.map((coleta) => (
-            <Grid item xs={12} sm={6} md={4} key={coleta.tipo}>
-
-              {/* Aplica a classe base + classe de cor */}
-              <Card className={[styles.card, getCardClass(coleta.tipo)].join(" ")}>
-                <CardActionArea onClick={() => setSelectedColeta(coleta)}>
-                  <CardContent className={styles.cardContent}>
-                    <Typography variant="h6">{coleta.tipo}</Typography>
-                    <Typography>{coleta.pontos} pontos de coleta</Typography>
-                  </CardContent>
-                </CardActionArea>
-              </Card>
-            </Grid>
+      {selectedColeta && selectedColeta.pontos > 0 && (
+        <Box mt={4}>
+          <Typography variant="h6">
+            {selectedColeta.tipo} - Empresas e Endereços
+          </Typography>
+          {selectedColeta.empresas.map((empresa, index) => (
+            <Box key={index} className={styles.empresaBox}>
+              <Typography>
+                <strong>{empresa.nome}</strong>
+              </Typography>
+              <Typography>{empresa.endereco}</Typography>
+            </Box>
           ))}
-        </Grid>
+        </Box>
+      )}
+    </>
+  );
 
-        {/* Exibe empresas quando um card é selecionado */}
-        {selectedColeta && (
-          <Box mt={4}>
-            <Typography variant="h6">
-              {selectedColeta.tipo} - Empresas e Endereços
-            </Typography>
-            {selectedColeta.empresas.map((empresa, index) => (
-              <Box key={index} className={styles.empresaBox}>
-                <Typography><strong>{empresa.nome}</strong></Typography>
-                <Typography>{empresa.endereco}</Typography>
-              </Box>
-            ))}
-          </Box>
-        )}
-      </>
-    );
-  };
+  // Descobre qual item do menu está ativo baseado na URL
+  const isActive = (path) =>
+    location.pathname === path ||
+    (path !== "/ecoroute" && location.pathname.startsWith(path));
 
   return (
     <Box className={styles.dashboardPage}>
-      {/* AppBar verde */}
       <AppBar
         position="fixed"
         sx={{
@@ -121,68 +129,70 @@ function DashboardPage() {
         </Toolbar>
       </AppBar>
 
-      {/* Sidebar */}
       <Drawer
         variant="permanent"
-          sx={{
+        sx={{
           width: drawerWidth,
           flexShrink: 0,
-          [`& .MuiDrawer-paper`]: { 
-            width: drawerWidth, 
+          [`& .MuiDrawer-paper`]: {
+            width: drawerWidth,
             boxSizing: "border-box",
             borderRight: "none",
             borderRadius: "0 12px 12px 0",
             boxShadow: "2px 0 8px rgba(0, 0, 0, 0.1)",
           },
-          display: { xs: "none", sm: "block" },//esconde em celulares
+          display: { xs: "none", sm: "block" },
         }}
       >
+        <Toolbar />
+        <Box sx={{ overflow: "auto" }}>
+          <List className={styles.menuList}>
+            <ListItem
+              component="button"
+              className={`${styles.menuItem} ${
+              isActive("/ecoroute") ? styles.active : ""
+              }`}
+              onClick={() => navigate("/ecoroute")}
+            >
+              <ListItemText primary="Dashboard" />
+            </ListItem>
 
-      <Toolbar />
-      <Box sx={{ overflow: "auto" }}>
-      <List className={styles.menuList}>
-      {/* Item de menu para Dashboard */}
-      <ListItem 
-        button 
-        className={`${styles.menuItem} ${selectedMenu === "inicio" ? styles.active : ""}`} 
-        onClick={() => setSelectedMenu("Dashboard")}
-      >
-        <ListItemText primary="Dashboard" />
-      </ListItem>
+            <ListItem
+              component="button"
+              className={`${styles.menuItem} ${
+                isActive("/ecoroute/incluir-locais") ? styles.active : ""
+              }`}
+              onClick={() => navigate("/ecoroute/incluir-locais")}
+            >
+              <ListItemText primary="Cadastrar Locais" />
+            </ListItem>
 
-      {/* Cadastro de Locais */}
-      <ListItem 
-        button 
-        className={`${styles.menuItem} ${selectedMenu === "locaisColeta" ? styles.active : ""}`} 
-        onClick={() => setSelectedMenu("locaisColeta")}
-      >
-        <ListItemText primary="Cadastrar Locais" />
-      </ListItem>
+            <ListItem
+              component="button"
+              className={`${styles.menuItem} ${
+                isActive("/ecoroute/lista-locais") ? styles.active : ""
+              }`}
+              onClick={() => navigate("/ecoroute/lista-locais")}
+            >
+              <ListItemText primary="Meus Pontos de Coleta" />
+            </ListItem>
 
-      {/* Meus pontos de coleta */}
-      <ListItem 
-        button 
-        className={`${styles.menuItem} ${selectedMenu === "meusPontos" ? styles.active : ""}`} 
-        onClick={() => setSelectedMenu("meusPontos")}
-      >
-        <ListItemText primary="Meus Pontos de Coleta" />
-      </ListItem>
-
-      {/* Sair */}
-      <ListItem 
-        button 
-        className={styles.menuItem}
-      >
-        <ListItemText primary="Sair" />
-        </ListItem>
-      </List>
-      </Box>
+            <ListItem component="button"
+             className={styles.menuItem}>
+              <ListItemText primary="Sair" />
+            </ListItem>
+          </List>
+        </Box>
       </Drawer>
 
-      {/* Conteúdo principal */}
       <Box component="main" className={styles.mainContent}>
         <Toolbar />
-        {renderContent()}
+        {/* Se estiver na rota /ecoroute → mostra o dashboard inicial */}
+        {location.pathname === "/ecoroute" ? (
+          renderDashboardInicio()
+        ) : (
+          <Outlet /> // aqui entram IncluirLocais e ListaDeLocais
+        )}
       </Box>
     </Box>
   );

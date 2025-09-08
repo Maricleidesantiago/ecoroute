@@ -35,7 +35,7 @@ function LoginPage() {
      //login Validado
      alert(`Bem-vindo ao ECOROUTE, ${usuario.nome}!`);
      //redirecionando para a dashboard
-     navigate("/dashboard");
+     navigate("/ecoroute/");
     } else {
       //login incorreto
       alert("Login ou senha incorretos!");
