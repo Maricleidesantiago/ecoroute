@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 function LoginPage() {
   const navigate = useNavigate();
 
-//usando RHF
+  // React Hook Form
   const { 
     register, 
     handleSubmit, 
@@ -20,27 +20,29 @@ function LoginPage() {
     },
   });
 
-//Função para a chamada do enviar formulario
+  // Função para o envio do formulário
   const onSubmit = (data) => {
     const { login, password } = data;
 
-    //Recuperar os dados do localStorage
+    // Recupera cadastros do localStorage
     const cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
-    //verificando se o login ou senha batem com algum cadastro
+
+    // Remove máscara do login se for CPF
+    const loginCleaned = login.replace(/\D/g, ""); // apenas números
+
+    // Procura usuário pelo email ou CPF (sem máscara)
     const usuario = cadastros.find(
-      (cadastro) => (cadastro.email === login || cadastro.cpf === login) && cadastro.senha === password
+      (cadastro) =>
+        (cadastro.email === login || cadastro.cpf === loginCleaned) &&
+        cadastro.senha === password
     );
 
     if (usuario) {
-     //login Validado
-     alert(`Bem-vindo ao ECOROUTE, ${usuario.nome}!`);
-     //redirecionando para a dashboard
-     navigate("/ecoroute/");
+      alert(`Bem-vindo ao ECOROUTE, ${usuario.nome}!`);
+      navigate("/ecoroute");
     } else {
-      //login incorreto
       alert("Login ou senha incorretos!");
     }
-    
   };
 
   return (
@@ -51,28 +53,35 @@ function LoginPage() {
         {/* Campo Email ou CPF */}
         <div className={styles.inputGroup}>
           <AccountCircle className={styles.icon} />
-          <TextField label="E-mail ou CPF" variant="outlined" fullWidth 
-          {...register("login", { required: "Informe seu e-mail ou CPF" })}
-          error={!!errors.login}
-          helperText={errors.login?.message}
+          <TextField
+            label="E-mail ou CPF"
+            variant="outlined"
+            fullWidth
+            {...register("login", { required: "Informe seu e-mail ou CPF" })}
+            error={!!errors.login}
+            helperText={errors.login?.message}
           />
         </div>
 
         {/* Campo Senha */}
         <div className={styles.inputGroup}>
           <Lock className={styles.icon} />
-          <TextField label="Senha" type="password" variant="outlined" fullWidth 
-          {...register("password", { required: "Informe sua senha" })}
-          error={!!errors.password}
-          helperText={errors.password?.message}
+          <TextField
+            label="Senha"
+            type="password"
+            variant="outlined"
+            fullWidth
+            {...register("password", { required: "Informe sua senha" })}
+            error={!!errors.password}
+            helperText={errors.password?.message}
           />
         </div>
 
         {/* Botão Entrar */}
-        <Button 
-        variant="contained" 
-        className={styles.button}
-        onClick={handleSubmit(onSubmit)}//o RHF vai disparar a validação
+        <Button
+          variant="contained"
+          className={styles.button}
+          onClick={handleSubmit(onSubmit)} // dispara validação do RHF
         >
           Entrar
         </Button>

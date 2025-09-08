@@ -26,6 +26,7 @@ function DashboardPage() {
 
   const [selectedColeta, setSelectedColeta] = useState(null);
   const { locais } = useColeta(); // dados do contexto
+  
 
   const normalize = (str) =>
     str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -177,10 +178,27 @@ function DashboardPage() {
               <ListItemText primary="Meus Pontos de Coleta" />
             </ListItem>
 
-            <ListItem component="button"
-             className={styles.menuItem}>
+            <ListItem
+              component="button"
+              className={`${styles.menuItem} ${
+                isActive("/ecoroute/contato") ? styles.active : ""
+              }`}
+              onClick={() => navigate("/ecoroute/contato")}
+            >
+              <ListItemText primary="Contato" />
+            </ListItem>
+
+           <ListItem
+              component="button"
+              className={styles.menuItem}
+              onClick={() => {
+              localStorage.removeItem("usuarioLogado"); // remove apenas o login
+              navigate("/"); // volta para a página inicial
+              }}
+            >
               <ListItemText primary="Sair" />
             </ListItem>
+
           </List>
         </Box>
       </Drawer>

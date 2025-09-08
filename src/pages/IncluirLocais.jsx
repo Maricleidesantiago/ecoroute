@@ -162,10 +162,10 @@ function IncluirLocais() {
         <TextField
           label="Logradouro"
           fullWidth
+          margin="normal"
           {...register("logradouro", { required: "Logradouro obrigatório" })}
           error={!!errors.logradouro}
           helperText={errors.logradouro?.message}
-          margin="normal"
         />
 
         {/* Grupo de endereço em linha */}
@@ -194,12 +194,7 @@ function IncluirLocais() {
           <TextField
             label="Número"
             fullWidth
-            {...register("numero", { required: "Número obrigatório" 
-            , pattern: {
-              value: /^[0-9]+$/,
-              message: "Digite apenas números"
-            }
-            })}
+            {...register("numero", { required: "Número obrigatório" })}
             error={!!errors.numero}
             helperText={errors.numero?.message}
           />

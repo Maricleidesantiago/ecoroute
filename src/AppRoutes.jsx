@@ -18,12 +18,12 @@ function AppRoutes() {
         <Route path="/" element={<InicioPage />} />        {/* Tela inicial */}
         <Route path="/login" element={<LoginPage />} />   {/* Tela de login */}
         <Route path="/cadastro" element={<CadastroPage />} /> {/* Tela de cadastro */}
-        <Route path="/contato" element={<ContatoPage />} /> {/* Contato */}
-
+        
         {/*pagina principal com rotas aninhadas*/}
         <Route path="/ecoroute" element={<DashboardPage />}>{/* Dashboard */}
           <Route path="incluir-locais" element={<IncluirLocais />} /> {/* Incluir locais */}
           <Route path="lista-locais" element={<ListaDeLocais />} /> {/* Lista de locais */}
+          <Route path="contato" element={<ContatoPage />} /> {/* Contato */}
         </Route>
       </Routes>
     </Router>
